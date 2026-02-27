@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ（査定結果一覧） - ナニイクラ？</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body style="background: #f8f9fa;">
+    <!-- ===== ヘッダー ===== -->
+    <header class="header-wrap">
+        <div class="header-main" style="padding: 16px 20px;">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <div class="logo-text">なにいくら<span class="logo-mark">？</span></div>
+                </a>
+            </div>
+            <div class="header-cta">
+                <span style="font-size: 14px; font-weight: bold; color: #555; margin-right: 16px;">マイページ（テスト用）</span>
+                <a href="index.html" class="btn-green" style="text-decoration: none; padding: 10px 20px;">トップに戻る</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container" style="max-width: 960px; margin: 40px auto;">
+
+        <!-- メールアドレスで簡易ログイン（プロトタイプ用） -->
+        <div id="loginSection"
+            style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+            <h2 style="margin-bottom: 24px;">マイページにログイン</h2>
+            <p style="color: #666; margin-bottom: 24px; font-size: 14px;">査定依頼時に入力したメールアドレスをご入力ください</p>
+            <div style="display: flex; gap: 10px; justify-content: center; max-width: 400px; margin: 0 auto;">
+                <input type="email" id="loginEmail" placeholder="example@email.com" class="search-input"
+                    style="flex: 1;">
+                <button class="btn-primary" onclick="loginMypage()" style="white-space: nowrap;">表示する</button>
+            </div>
+        </div>
+
+        <!-- 査定結果リスト（ログイン後表示） -->
+        <div id="mypageSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                <h2><span id="userNameDisplay"></span> 様の査定状況</h2>
+                <button class="btn-secondary" onclick="logoutMypage()"
+                    style="padding: 6px 12px; font-size: 12px;">ログアウト</button>
+            </div>
+
+            <div class="status-tabs" style="margin-bottom: 20px;">
+                <div class="status-tab active" data-status="all" onclick="filterList('all')">すべて</div>
+                <div class="status-tab" data-status="replied" onclick="filterList('replied')">回答あり</div>
+                <div class="status-tab" data-status="new" onclick="filterList('new')">査定待ち</div>
+            </div>
+
+            <div id="requestList" style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- JSでリストを生成 -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="api-client.js"></script>
+    <script src="mypage.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加盟店ダッシュボード - なにいくら？</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- ===== サイドバー ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-text">なにいくら？</div>
+            <div class="sidebar-subtitle">加盟店管理画面</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-label">メイン</div>
+            <a href="#" class="sidebar-link active" onclick="showPage('home', this)">
+                <span class="sidebar-icon">🏠</span>
+                <span>ダッシュボード</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="showPage('requests', this)">
+                <span class="sidebar-icon">📬</span>
+                <span>査定依頼</span>
+                <span class="sidebar-badge" id="newBadge">3</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="showPage('history', this)">
+                <span class="sidebar-icon">📋</span>
+                <span>取引履歴</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="showPage('calendar', this)">
+                <span class="sidebar-icon">📅</span>
+                <span>スケジュール</span>
+            </a>
+            <div class="sidebar-section-label">設定</div>
+            <a href="#" class="sidebar-link" onclick="showPage('kyoka', this)">
+                <span class="sidebar-icon">⚡</span>
+                <span>強化買取設定</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="showPage('email', this)">
+                <span class="sidebar-icon">📧</span>
+                <span>メール通知設定</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="showPage('profile', this)">
+                <span class="sidebar-icon">⚙️</span>
+                <span>店舗設定</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">K</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name">川越リサイクル館</div>
+                    <div class="sidebar-user-role">加盟店プラン</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== メインコンテンツ ===== -->
+    <main class="main">
+
+        <!-- トップバー -->
+        <div class="topbar">
+            <div class="topbar-title" id="pageTitle">ダッシュボード</div>
+            <div class="topbar-actions">
+                <div class="topbar-date" id="currentDate"></div>
+                <button class="topbar-notif" onclick="showNotifBanner()">
+                    🔔
+                    <span class="topbar-notif-dot"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- コンテンツエリア -->
+        <div class="content">
+
+            <!-- === ホーム === -->
+            <div id="page-home">
+                <!-- KPI カード -->
+                <div class="kpi-grid">
+                    <div class="kpi-card orange">
+                        <div class="kpi-icon">📬</div>
+                        <div class="kpi-label">新着査定依頼</div>
+                        <div class="kpi-value">3</div>
+                        <div class="kpi-sub">未回答の依頼</div>
+                        <div class="kpi-trend up">↑ 前週比 +1件</div>
+                    </div>
+                    <div class="kpi-card green">
+                        <div class="kpi-icon">✅</div>
+                        <div class="kpi-label">今月の成約数</div>
+                        <div class="kpi-value">28</div>
+                        <div class="kpi-sub">2025年2月</div>
+                        <div class="kpi-trend up">↑ 前月比 +6件</div>
+                    </div>
+                    <div class="kpi-card blue">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-label">今月の買取総額</div>
+                        <div class="kpi-value"><span style="font-size:16px">¥</span>847,000</div>
+                        <div class="kpi-sub">2025年2月</div>
+                        <div class="kpi-trend up">↑ 前月比 +12%</div>
+                    </div>
+                    <div class="kpi-card purple">
+                        <div class="kpi-icon">⭐</div>
+                        <div class="kpi-label">平均口コミ評価</div>
+                        <div class="kpi-value">4.7</div>
+                        <div class="kpi-sub">/ 5.0（口コミ 84件）</div>
+                        <div class="kpi-trend up">↑ 先月比 +0.1</div>
+                    </div>
+                </div>
+
+                <!-- 査定依頼一覧 + チャート -->
+                <div class="grid-3-1">
+                    <!-- 査定依頼一覧 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">📬 新着査定依頼</div>
+                            <a href="#" class="card-link"
+                                onclick="event.preventDefault(); showPage('requests', null)">すべて見る ›</a>
+                        </div>
+                        <div class="request-list" id="requestListHome"></div>
+                    </div>
+
+                    <!-- 今月の統計チャート -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">📊 依頼数推移</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-area">
+                                <div class="chart-bars" id="chartBars"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 口コミ + カレンダー -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">⭐ 最新口コミ</div>
+                        </div>
+                        <div class="card-body" id="kuchikomList"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">📅 出張スケジュール（2月）</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === 査定依頼一覧ページ === -->
+            <div id="page-requests" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📬 査定依頼一覧</div>
+                        <div style="display:flex; gap:8px;">
+                            <select
+                                style="padding:6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size:12px;">
+                                <option>すべて</option>
+                                <option>未回答</option>
+                                <option>回答済み</option>
+                                <option>成約</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="request-list" id="requestListAll"></div>
+                </div>
+            </div>
+
+            <!-- === メール通知設定ページ === -->
+            <div id="page-email" style="display:none;">
+                <div class="card" style="max-width:600px;">
+                    <div class="card-header">
+                        <div class="card-title">📧 メール通知設定</div>
+                    </div>
+                    <div class="card-body">
+                        <div
+                            style="margin-bottom:16px; padding:12px; background:#fff8f3; border-radius:8px; border: 1px solid var(--orange); font-size:13px;">
+                            📮 通知先メールアドレス：<strong>kawagoe-recycle@example.com</strong>
+                            <a href="#" style="color:var(--orange); margin-left:8px; font-weight:700;">変更</a>
+                        </div>
+                        <div class="email-settings">
+                            <div class="email-toggle">
+                                <div>
+                                    <div class="email-toggle-label">📬 新着査定依頼</div>
+                                    <div class="email-toggle-sub">ユーザーから査定依頼が届いたとき</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked onchange="toggleNotif(this, '新着査定依頼')">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                            <div class="email-toggle">
+                                <div>
+                                    <div class="email-toggle-label">💬 ユーザーからの返信</div>
+                                    <div class="email-toggle-sub">査定回答に対してユーザーが返信したとき</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked onchange="toggleNotif(this, 'ユーザー返信')">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                            <div class="email-toggle">
+                                <div>
+                                    <div class="email-toggle-label">⭐ 新着口コミ</div>
+                                    <div class="email-toggle-sub">ユーザーから口コミが投稿されたとき</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked onchange="toggleNotif(this, '新着口コミ')">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                            <div class="email-toggle">
+                                <div>
+                                    <div class="email-toggle-label">📅 出張買取リマインダー</div>
+                                    <div class="email-toggle-sub">出張買取の前日にリマインドメールを送信</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" onchange="toggleNotif(this, '出張リマインダー')">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                            <div class="email-toggle">
+                                <div>
+                                    <div class="email-toggle-label">📊 週次レポート</div>
+                                    <div class="email-toggle-sub">毎週月曜日に先週の成約・依頼数をメール</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked onchange="toggleNotif(this, '週次レポート')">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <button onclick="showToast('✅ メール通知設定を保存しました')"
+                            style="margin-top:20px; padding:12px 28px; background:var(--green); color:#fff; border:none; border-radius:var(--radius-pill); font-size:14px; font-weight:700; cursor:pointer;">保存する</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === 強化買取設定 === -->
+            <div id="page-kyoka" style="display:none;">
+                <div class="card" style="max-width:640px;">
+                    <div class="card-header">
+                        <div class="card-title">⚡ 強化買取設定</div>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size:13px; color:var(--text-mid); margin-bottom:16px;">
+                            現在強化買取中のカテゴリ（トップページに掲載されます）</p>
+                        <div class="kyoka-setting" id="kyokaTags">
+                            <div class="kyoka-tag active">📱 スマートフォン <span class="tag-x"
+                                    onclick="removeKyoka(this)">✕</span></div>
+                            <div class="kyoka-tag active">👜 ブランドバッグ <span class="tag-x"
+                                    onclick="removeKyoka(this)">✕</span></div>
+                            <div class="kyoka-tag active">⌚ 高級時計 <span class="tag-x"
+                                    onclick="removeKyoka(this)">✕</span></div>
+                            <div class="kyoka-tag active">💻 パソコン <span class="tag-x"
+                                    onclick="removeKyoka(this)">✕</span></div>
+                            <div class="add-kyoka" onclick="addKyoka()">＋ カテゴリを追加</div>
+                        </div>
+                        <div
+                            style="margin-top:20px; padding:12px; background:var(--bg); border-radius:8px; font-size:12px; color:var(--text-mid);">
+                            💡 最大5カテゴリまで設定可能です。強化買取カテゴリの商品は、ユーザーの依頼が優先的に通知されます。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === プロフィール設定 === -->
+            <div id="page-profile" style="display:none;">
+                <div class="card" style="max-width:600px;">
+                    <div class="card-header">
+                        <div class="card-title">⚙️ 店舗設定</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>店舗名</label>
+                            <input type="text" value="川越リサイクル館">
+                        </div>
+                        <div class="form-group">
+                            <label>住所</label>
+                            <input type="text" value="埼玉県川越市元町1-5-7">
+                        </div>
+                        <div class="form-group">
+                            <label>電話番号</label>
+                            <input type="tel" value="049-222-xxxx">
+                        </div>
+                        <div class="form-group">
+                            <label>メールアドレス</label>
+                            <input type="email" value="kawagoe-recycle@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>営業時間</label>
+                            <input type="text" value="10:00〜19:00（水曜定休）">
+                        </div>
+                        <div class="form-group">
+                            <label>店舗PR文</label>
+                            <textarea>川越市内最大級のリサイクルショップです。家電・ブランド品・楽器など幅広く高価買取！出張買取も無料で対応します。</textarea>
+                        </div>
+                        <button onclick="showToast('✅ 店舗情報を保存しました')"
+                            style="padding:12px 28px; background:var(--orange); color:#fff; border:none; border-radius:var(--radius-pill); font-size:14px; font-weight:700; cursor:pointer;">保存する</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === 取引履歴・カレンダーはプレースホルダー === -->
+            <div id="page-history" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📋 取引履歴</div>
+                    </div>
+                    <div class="card-body" style="text-align:center; padding:48px; color:var(--text-light);">
+                        <div style="font-size:48px; margin-bottom:12px;">📋</div>
+                        <div style="font-size:15px; font-weight:700;">準備中</div>
+                        <div style="font-size:13px; margin-top:4px;">取引履歴ページは近日公開予定です</div>
+                    </div>
+                </div>
+            </div>
+            <div id="page-calendar" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📅 スケジュール管理</div>
+                    </div>
+                    <div class="card-body" style="text-align:center; padding:48px; color:var(--text-light);">
+                        <div style="font-size:48px; margin-bottom:12px;">📅</div>
+                        <div style="font-size:15px; font-weight:700;">準備中</div>
+                        <div style="font-size:13px; margin-top:4px;">スケジュール管理ページは近日公開予定です</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </main>
+
+    <!-- ===== 査定依頼詳細ドロワー ===== -->
+    <div class="modal-overlay" id="drawerOverlay" onclick="closeDrawer(event)">
+        <aside class="modal-drawer" id="requestDrawer">
+            <div class="drawer-header">
+                <div class="drawer-title" id="drawerTitle">査定依頼詳細</div>
+                <button class="drawer-close" onclick="closeDrawer()">✕</button>
+            </div>
+            <div class="drawer-body" id="drawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- ===== 新着通知バナー ===== -->
+    <div class="notif-banner" id="notifBanner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+                <div class="notif-title">📬 新着査定依頼が届きました！</div>
+                <div class="notif-body">iPhone 15 Pro Max 256GB の査定依頼（田中様）</div>
+            </div>
+            <button onclick="document.getElementById('notifBanner').classList.remove('show')"
+                style="background:none;border:none;font-size:16px;cursor:pointer;color:#94a3b8;">✕</button>
+        </div>
+    </div>
+
+    <!-- ===== トースト通知 ===== -->
+    <div id="toast" style="
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+  background:#1e293b; color:#fff; padding:12px 24px;
+  border-radius:999px; font-size:14px; z-index:1000;
+  display:none; box-shadow:0 4px 20px rgba(0,0,0,0.25);
+"></div>
+
+    <script src="api-client.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

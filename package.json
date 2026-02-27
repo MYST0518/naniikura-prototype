@@ -1,0 +1,10 @@
+{
+    "name": "oikura-prototype",
+    "version": "1.0.0",
+    "description": "なにいくら？ プロトタイプ",
+    "main": "server/index.js",
+    "scripts": {
+        "build": "cd server && npm install",
+        "start": "cd server && node index.js"
+    }
+}

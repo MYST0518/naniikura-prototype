@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ナニイクラ？ - リサイクルショップで不要品の買取価格を簡単比較！</title>
+    <meta name="description" content="不要品の買取価格を全国のリサイクルショップから一括査定・比較！高価買取なら【ナニイクラ？】">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== フローティングCTA ===== -->
+    <div class="floating-cta" onclick="openModal()">
+        <button class="btn-green">📩 査定価格をメールでお届け 一括査定スタート</button>
+    </div>
+
+    <!-- ===== ヘッダー ===== -->
+    <header class="header-wrap">
+        <div class="header-top">
+            <div class="inner">
+                <a href="mypage.html">ユーザーログイン</a>
+                <span>|</span>
+                <a href="#">加盟店ログイン</a>
+                <span>|</span>
+                <a href="#">加盟店掲載について</a>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="logo">
+                <div class="logo-text">なにいくら<span class="logo-mark">？</span></div>
+            </div>
+            <div class="header-cta">
+                <button class="btn-green" onclick="openModal()">🚀 無料一括査定スタート</button>
+            </div>
+        </div>
+        <nav class="nav-bar">
+            <div class="nav-inner">
+                <a href="#" class="active"><span class="nav-icon">🏠</span>トップページ</a>
+                <a href="#guide"><span class="nav-icon">📖</span>ご利用ガイド</a>
+                <a href="#pref"><span class="nav-icon">🔍</span>ショップを探す</a>
+                <a href="#jisseki"><span class="nav-icon">💰</span>買取実績</a>
+                <a href="#magazine"><span class="nav-icon">📰</span>マガジン</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== ヒーローセクション ===== -->
+    <section class="hero" id="top">
+        <div class="hero-bg">
+            <div class="hero-bg-cell"
+                style="background-color:#e8d5c4; display:flex; align-items:center; justify-content:center; font-size:80px;">
+                🧺</div>
+            <div class="hero-bg-cell"
+                style="background-color:#d4e8d4; display:flex; align-items:center; justify-content:center; font-size:80px;">
+                📺</div>
+            <div class="hero-bg-cell"
+                style="background-color:#d4d4e8; display:flex; align-items:center; justify-content:center; font-size:80px;">
+                👜</div>
+            <div class="hero-bg-cell"
+                style="background-color:#e8d4d4; display:flex; align-items:center; justify-content:center; font-size:80px;">
+                ⌚</div>
+            <div class="hero-bg-cell"
+                style="background-color:#d4e8e8; display:flex; align-items:center; justify-content:center; font-size:80px;">
+                🎮</div>
+        </div>
+        <div class="hero-center">
+            <div class="hero-catchcopy">高価買取・不要品買取の一括査定なら</div>
+            <div class="hero-logo-big">なにいくら？</div>
+            <div class="hero-badge">🏆 東証プライム上場企業が運営</div>
+            <div class="hero-sub">査定価格をメールでお届け</div>
+            <a href="#" class="hero-btn" onclick="event.preventDefault(); openModal()">
+                一括査定スタート ›
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== 検索バー ===== -->
+    <section class="search-bar-section">
+        <div class="container">
+            <div class="search-bar-header">リサイクルショップ・質屋・買取専門店検索</div>
+            <div class="search-bar-body">
+                <div class="search-group">
+                    <div class="search-label">
+                        <label><input type="radio" name="search_type" value="keyword" checked> キーワードから探す</label>
+                        <label><input type="radio" name="search_type" value="zip"> 郵便番号から探す</label>
+                    </div>
+                    <div class="search-input-row">
+                        <input type="text" class="search-input" id="keywordInput" placeholder="家具、エアコン、ブランドバッグ…">
+                        <button class="search-btn" onclick="handleSearch()">🔍</button>
+                    </div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="select-group">
+                    <div
+                        style="font-size:13px; font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+                        <span>商品カテゴリから探す</span>
+                        <a href="#pref" class="area-link">› 最寄りのエリアから探す</a>
+                    </div>
+                    <div class="select-row">
+                        <select class="select-input" id="mainCat" onchange="updateSubCat()">
+                            <option value="">カテゴリを選択</option>
+                            <option value="kaden">家電・AV・カメラ</option>
+                            <option value="kagu">家具</option>
+                            <option value="pc">PC/周辺機器</option>
+                            <option value="brand">ブランド品・時計</option>
+                            <option value="hon">本・ゲーム・CD/DVD</option>
+                            <option value="gakki">楽器・機材</option>
+                            <option value="fashion">ファッション・生活用品</option>
+                            <option value="sports">スポーツ・レジャー</option>
+                            <option value="keitai">携帯電話・スマホ</option>
+                            <option value="ticket">チケット・金券</option>
+                            <option value="gold">金・プラチナ・ジュエリー</option>
+                            <option value="antique">骨董・美術品</option>
+                        </select>
+                        <select class="select-input" id="subCat">
+                            <option value="">サブカテゴリ</option>
+                        </select>
+                        <button class="search-btn" onclick="handleCategorySearch()">🔍</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== カテゴリ一覧 ===== -->
+    <section class="section category-section" id="category">
+        <div class="container">
+            <div class="section-title">査定する商品をカテゴリから探す</div>
+            <div class="category-grid" id="categoryGrid">
+                <!-- JSで生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== サービス特徴 ===== -->
+    <section class="section features-section" id="guide">
+        <div class="container">
+            <div class="section-title">一括査定とは？ なにいくら？の特徴</div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏪</div>
+                    <div class="feature-text">
+                        <h3>まとめて複数社への査定依頼が可能</h3>
+                        <p>近くのリサイクルショップや、出張・宅配買取に対応した店舗にまとめて査定依頼できます。少ない手間で複数社を比較できます。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">
+                        <h3>査定結果が見比べやすいマイページ</h3>
+                        <p>マイページで査定結果を一覧表示。金額比較はもちろん、各ショップの口コミや買取実績も確認できます。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗾</div>
+                    <div class="feature-text">
+                        <h3>日本全国にある買取店を幅広く掲載</h3>
+                        <p>大手リサイクルショップをはじめ、質屋・専門店まで幅広く掲載。口コミや実績を見ながら理想の買取店を探せます。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <div class="feature-text">
+                        <h3>大型の家具・家電は出張買取が便利</h3>
+                        <p>搬出が大変な大型家具・家電も、出張買取なら査定から搬出まで丁寧に対応。粗大ゴミの費用より節約できます。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <div class="feature-text">
+                        <h3>商品数が多い場合にもおすすめ</h3>
+                        <p>まとめて複数点を依頼すると、1点のみより高い査定額になる場合も。総合ジャンル対応店も多数掲載しています。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-text">
+                        <h3>希望に合ったショップが探しやすい</h3>
+                        <p>駅名・郵便番号からお近くのリサイクルショップを検索。取扱品目やサービス内容でも絞り込めます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 強化買取中 ===== -->
+    <section class="section kyoka-section">
+        <div class="container">
+            <div class="section-title">⚡ 強化買取中！いま高く売れるアイテム</div>
+            <div class="kyoka-grid" id="kyokaGrid">
+                <!-- JSで生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 買取実績 ===== -->
+    <section class="section jisseki-section" id="jisseki">
+        <div class="container">
+            <div class="section-title">加盟店の最新買取実績</div>
+            <div class="jisseki-grid" id="jissekiGrid">
+                <!-- JSで生成 -->
+            </div>
+            <a href="#" class="see-more" onclick="event.preventDefault()">買取実績をもっと見る →</a>
+        </div>
+    </section>
+
+    <!-- ===== 口コミ ===== -->
+    <section class="section kuchikomi-section">
+        <div class="container">
+            <div class="section-title">リサイクルショップ 新着口コミ</div>
+            <div class="kuchikomi-grid" id="kuchikomGrid">
+                <!-- JSで生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 都道府県検索 ===== -->
+    <section class="section pref-section" id="pref">
+        <div class="container">
+            <div class="section-title">リサイクルショップ・質屋を都道府県から探す</div>
+            <div class="pref-regions" id="prefRegions">
+                <!-- JSで生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <div class="section-title">よくある質問</div>
+            <div class="faq-list" id="faqList">
+                <!-- JSで生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== マガジン ===== -->
+    <section class="section" id="magazine" style="background:#fff;">
+        <div class="container">
+            <div class="section-title">📰 なにいくら？マガジン</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:20px;"
+                id="magazineGrid">
+                <!-- JSで生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA フッター前 ===== -->
+    <section style="background:linear-gradient(135deg, var(--orange), #ff9a45); padding:56px 20px; text-align:center;">
+        <div style="max-width:600px; margin:0 auto;">
+            <div style="font-size:28px; font-weight:900; color:#fff; margin-bottom:12px;">まずは無料で一括査定してみよう</div>
+            <div style="font-size:15px; color:rgba(255,255,255,0.85); margin-bottom:28px;">
+                全国<strong>280以上</strong>の自治体と連携。複数社に一括で依頼できます。</div>
+            <button class="btn-green" onclick="openModal()" style="font-size:20px; padding:18px 48px;">
+                📩 今すぐ無料で一括査定スタート
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== フッター ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">なにいくら？</div>
+                    <p>リサイクルショップや質屋の買取価格を見積り＆簡単比較！<br>高価買取・不要品買取の一括査定サービス。</p>
+                </div>
+                <div class="footer-col">
+                    <h4>サービス</h4>
+                    <ul>
+                        <li><a href="#">ご利用ガイド</a></li>
+                        <li><a href="#">一括査定フォーム</a></li>
+                        <li><a href="#">ショップを探す</a></li>
+                        <li><a href="#">買取実績</a></li>
+                        <li><a href="#">マガジン</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>加盟店の方へ</h4>
+                    <ul>
+                        <li><a href="#">加盟店ログイン</a></li>
+                        <li><a href="#">掲載について</a></li>
+                        <li><a href="#">加盟開業ガイド</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>会社情報</h4>
+                    <ul>
+                        <li><a href="#">運営会社</a></li>
+                        <li><a href="#">利用規約</a></li>
+                        <li><a href="#">プライバシーポリシー</a></li>
+                        <li><a href="#">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 ナニイクラ？ All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 査定モーダル ===== -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>無料一括査定スタート</h2>
+            <p class="modal-subtitle">査定価格がメールで届きます。費用は一切かかりません。</p>
+            <div class="modal-steps">
+                <div class="modal-step active">① 商品入力</div>
+                <div class="modal-step">② 個人情報</div>
+                <div class="modal-step">③ 査定結果</div>
+            </div>
+            <form onsubmit="submitForm(event)" id="assessForm">
+                <!-- ステップ1: 商品入力 -->
+                <div id="step1" class="form-step">
+                    <div class="form-group">
+                        <label>カテゴリ *</label>
+                        <select name="category" required>
+                            <option value="">選択してください</option>
+                            <option>家電・AV・カメラ</option>
+                            <option>家具</option>
+                            <option>ブランド品・時計</option>
+                            <option>パソコン・周辺機器</option>
+                            <option>本・ゲーム・CD/DVD</option>
+                            <option>楽器・機材</option>
+                            <option>ファッション・生活用品</option>
+                            <option>スポーツ・レジャー</option>
+                            <option>携帯電話・スマートフォン</option>
+                            <option>チケット・金券</option>
+                            <option>金・プラチナ・ジュエリー</option>
+                            <option>骨董・美術品</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>商品名・型番 *</label>
+                        <input type="text" name="item_name" required placeholder="例：iPhone 15 Pro 256GB、ルイヴィトン モノグラム">
+                    </div>
+                    <div class="form-group">
+                        <label>状態</label>
+                        <select name="condition">
+                            <option>未使用・新品同様</option>
+                            <option>良好（ほぼ使用感なし）</option>
+                            <option>通常使用感あり</option>
+                            <option>傷・汚れあり</option>
+                            <option>故障・ジャンク品</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>詳細情報（任意）</label>
+                        <textarea name="note" placeholder="付属品、購入年、状態の詳細など"></textarea>
+                    </div>
+                    <button type="button" class="modal-submit" onclick="nextStep(2)">次へ（個人情報の入力）</button>
+                </div>
+
+                <!-- ステップ2: 個人情報 -->
+                <div id="step2" class="form-step" style="display: none;">
+                    <div class="form-group">
+                        <label>お名前 *</label>
+                        <input type="text" name="user_name" required placeholder="山田 太郎">
+                    </div>
+                    <div class="form-group">
+                        <label>メールアドレス *</label>
+                        <input type="email" name="user_email" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>郵便番号 *</label>
+                        <input type="text" name="user_zip" required placeholder="123-4567">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="button" class="modal-submit" style="background: #ccc; box-shadow: none;"
+                            onclick="prevStep(1)">戻る</button>
+                        <button type="submit" class="modal-submit" style="flex: 2;">📩 査定依頼を送信する</button>
+                    </div>
+                </div>
+
+                <!-- ステップ3: 送信完了 -->
+                <div id="step3" class="form-step" style="display: none; text-align: center; padding: 40px 20px;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">✅</div>
+                    <h3 style="margin-bottom: 12px; color: #333;">査定依頼を受け付けました</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
+                        入力いただいたメールアドレスに確認メールをお送りしました。<br>加盟店からの査定結果をお待ちください。
+                    </p>
+                    <button type="button" class="modal-submit" onclick="closeModal()">閉じる</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="api-client.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
